@@ -53,7 +53,7 @@ def judgement(result, target):
         return "失敗"
 
 def create_message_content(author, num_dice, num_sides, rolls, result, name=None, target=None, judge=None, operator=None, modifier=None ,skill=None):
-    expr = f"{author}"
+    expr = f"@silent {author}"
 
     if name is not None:
         expr += f" {name}"
