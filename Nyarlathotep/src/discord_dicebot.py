@@ -53,7 +53,7 @@ def judgement(result, target):
         return "失敗"
 
 def create_message_content(author, num_dice, num_sides, rolls, result, name=None, target=None, judge=None, operator=None, modifier=None ,skill=None):
-    expr = f"@silent {author}"
+    expr = f"{author}"
 
     if name is not None:
         expr += f" {name}"
@@ -501,7 +501,10 @@ async def on_message(message):
         if num_dice is not None and num_sides is not None:      
 
             if num_dice * num_sides > 1000000:
-                await message.channel.send(f"{message.author.mention} ちょちょちょ長すぎるって")
+                await message.channel.send(
+                    f"{message.author.mention} ちょちょちょ長すぎるって",
+                    silent=True
+                    )
                 return
                   
             rolls, result = roll_dice(num_dice, num_sides)
@@ -510,13 +513,19 @@ async def on_message(message):
             if skill is not None:
                 charactor_id = get_charactor(message)
                 if charactor_id is None:
-                    await message.channel.send(f"{message.author.mention} キャラが登録されてないよ")
+                    await message.channel.send(
+                        f"{message.author.mention} キャラが登録されてないよ",
+                        silent=True
+                        )
                     skill = None
                 else:
                     name = charactor["charactor"][charactor_id]["name"]
                     target = get_skill_value(charactor_id,skill)
                     if target is None:
-                        await message.channel.send(f"{message.author.mention} {name}にその技能はないよ")
+                        await message.channel.send(
+                            f"{message.author.mention} {name}にその技能はないよ",
+                            silent=True     
+                            )
                         skill, name = None, None                    
 
             judge = None
@@ -541,10 +550,19 @@ async def on_message(message):
             if secret:
                 if message.guild is not None:
                     await message.delete()
-                    await message.channel.send("🎲secret dice(^^)🎲")
-                await message.author.send(message_content)
+                    await message.channel.send(
+                        "🎲secret dice(^^)🎲",
+                        silent=True
+                    )
+                await message.author.send(
+                    message_content,
+                    silent=True
+                )
             else:
-                await message.channel.send(message_content)
+                await message.channel.send(
+                    message_content,
+                    silent=True
+                )
         
 
 client.run(TOKEN)
